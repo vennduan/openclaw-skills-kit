@@ -1,0 +1,164 @@
+{
+  "project": "openclaw-skill-kit",
+  "description": "A developer framework for building, testing, and publishing OpenClaw skills.",
+  "tasks": [
+    {
+      "id": "P0-1",
+      "priority": "P0",
+      "title": "定义 SKILL.md 规范",
+      "description": "编写 docs/reference/skill-md-spec.md，完整记录 SKILL.md frontmatter 字段（name、description、homepage、metadata.requires、primaryEnv），含类型、是否必填、说明及 YAML 示例。",
+      "output": "docs/reference/skill-md-spec.md",
+      "status": "done"
+    },
+    {
+      "id": "P0-2",
+      "priority": "P0",
+      "title": "定义 _meta.json 规范",
+      "description": "编写 docs/reference/meta-json-spec.md，记录 _meta.json 所有字段（slug、version 等），含类型说明及完整示例文件。",
+      "output": "docs/reference/meta-json-spec.md",
+      "status": "done"
+    },
+    {
+      "id": "P0-3",
+      "priority": "P0",
+      "title": "定义环境变量命名约定",
+      "description": "编写 docs/reference/env-conventions.md，规定 API Key、输出目录、端点覆盖的命名格式（全大写、下划线分隔、服务名前缀），含示例表格。",
+      "output": "docs/reference/env-conventions.md",
+      "status": "done"
+    },
+    {
+      "id": "P0-4",
+      "priority": "P0",
+      "title": "实现 skill-kit init 脚手架命令",
+      "description": "实现 CLI 子命令 `skill-kit init <name>`，生成标准项目骨架：SKILL.md 模板、_meta.json 模板、scripts/ 目录含示例脚本、references/ 目录、README.md。使用 Node.js 开发，与 OpenClaw 生态一致。",
+      "output": "src/commands/init.js",
+      "status": "done",
+      "dependsOn": ["P0-1", "P0-2", "P0-3"]
+    },
+    {
+      "id": "P0-5",
+      "priority": "P0",
+      "title": "编写核心概念文档",
+      "description": "编写 docs/concepts.md，解释 skill 本质（SKILL.md + scripts/）、脚本输出协议、环境变量约定，并链接到各 reference 文档。",
+      "output": "docs/concepts.md",
+      "status": "done",
+      "dependsOn": ["P0-1", "P0-2", "P0-3"]
+    },
+    {
+      "id": "P0-6",
+      "priority": "P0",
+      "title": "编写 Getting Started 文档",
+      "description": "编写 docs/getting-started.md，覆盖：安装 skill-kit CLI、运行 `skill-kit init my-skill`、本地开发 → 测试 → 发布完整流程演示（5 分钟上手）。",
+      "output": "docs/getting-started.md",
+      "status": "done",
+      "dependsOn": ["P0-4", "P0-5"]
+    },
+    {
+      "id": "P1-1",
+      "priority": "P1",
+      "title": "定义脚本输出协议规范",
+      "description": "编写 docs/scripting-protocol.md，规范 stdout 协议行格式（TASK_SUBMITTED、STATUS_UPDATE、VIDEO_URL、LOCAL_FILE、POLL_TIMEOUT、ERROR），含触发时机、agent 行为及规范原则（不混入调试信息、必须超时退出）。",
+      "output": "docs/scripting-protocol.md",
+      "status": "done"
+    },
+    {
+      "id": "P1-2",
+      "priority": "P1",
+      "title": "实现 skill-kit test 本地测试工具",
+      "description": "实现 CLI 子命令 `skill-kit test`：模拟 agent 调用脚本、捕获 stdout、断言协议行（TASK_SUBMITTED、VIDEO_URL 等是否出现）、支持 dry-run 模式（不调用外部 API，仅验证参数拼装）。",
+      "output": "src/commands/test.js",
+      "status": "done",
+      "dependsOn": ["P1-1", "P0-4"]
+    },
+    {
+      "id": "P1-3",
+      "priority": "P1",
+      "title": "编写测试文档",
+      "description": "编写 docs/testing.md，说明如何使用 `skill-kit test`、dry-run 模式、测试用例结构示例。",
+      "output": "docs/testing.md",
+      "status": "done",
+      "dependsOn": ["P1-2"]
+    },
+    {
+      "id": "P1-4",
+      "priority": "P1",
+      "title": "编写 Skill Anatomy 文档",
+      "description": "编写 docs/skill-anatomy.md，列表说明每个文件作用（SKILL.md、_meta.json、scripts/*.sh、references/*.md、README.md），并链接至各 reference 规范。",
+      "output": "docs/skill-anatomy.md",
+      "status": "done",
+      "dependsOn": ["P0-1", "P0-2"]
+    },
+    {
+      "id": "P2-1",
+      "priority": "P2",
+      "title": "实现 skill-kit lint 检查命令",
+      "description": "实现 CLI 子命令 `skill-kit lint`：校验 SKILL.md frontmatter 必填字段、_meta.json 格式、脚本文件执行权限（chmod +x），输出清晰的错误/警告信息。",
+      "output": "src/commands/lint.js",
+      "status": "done",
+      "dependsOn": ["P0-1", "P0-2", "P0-4"]
+    },
+    {
+      "id": "P2-2",
+      "priority": "P2",
+      "title": "编写最简示例文档",
+      "description": "编写 docs/examples/minimal-skill.md，展示最小化 SKILL.md（frontmatter + 单一动作）、输出协议完整的 shell 脚本、对应 _meta.json 三件套。",
+      "output": "docs/examples/minimal-skill.md",
+      "status": "done",
+      "dependsOn": ["P1-1", "P0-1", "P0-2"]
+    },
+    {
+      "id": "P2-3",
+      "priority": "P2",
+      "title": "编写 API Skill 示例文档",
+      "description": "编写 docs/examples/api-skill.md，演示调用外部 REST API 的 skill 模式：API key 环境变量注入、异步任务轮询（submit → poll → deliver）、错误码统一处理。",
+      "output": "docs/examples/api-skill.md",
+      "status": "done",
+      "dependsOn": ["P1-1", "P0-3"]
+    },
+    {
+      "id": "P2-4",
+      "priority": "P2",
+      "title": "编写 Media Skill 示例文档",
+      "description": "编写 docs/examples/media-skill.md，演示处理文件/媒体的 skill 模式：本地文件下载与保存、输出目录配置（环境变量覆盖）、macOS/Linux 跨平台处理。",
+      "output": "docs/examples/media-skill.md",
+      "status": "done",
+      "dependsOn": ["P1-1", "P0-3"]
+    },
+    {
+      "id": "P2-5",
+      "priority": "P2",
+      "title": "编写 CLI 参考文档",
+      "description": "编写 docs/cli.md，记录所有子命令用法：init、dev、test、lint、publish、--version、--help，含参数说明和示例。",
+      "output": "docs/cli.md",
+      "status": "done",
+      "dependsOn": ["P0-4", "P1-2", "P2-1"]
+    },
+    {
+      "id": "P3-1",
+      "priority": "P3",
+      "title": "实现 skill-kit publish 发布命令",
+      "description": "实现 CLI 子命令 `skill-kit publish`：自动执行 lint 检查、读取 _meta.json 版本号（semver）、打包并推送至 ClawHub API，发布前输出 checklist 确认（SKILL.md 交付标准、env 声明、脚本权限、README）。",
+      "output": "src/commands/publish.js",
+      "status": "done",
+      "dependsOn": ["P2-1", "P0-4"]
+    },
+    {
+      "id": "P3-2",
+      "priority": "P3",
+      "title": "实现 skill-kit dev 开发模式",
+      "description": "实现 CLI 子命令 `skill-kit dev`：watch 模式监听文件变化，自动重新执行 lint，热提示错误，提升本地开发体验。",
+      "output": "src/commands/dev.js",
+      "status": "done",
+      "dependsOn": ["P2-1"]
+    },
+    {
+      "id": "P3-3",
+      "priority": "P3",
+      "title": "编写发布流程文档",
+      "description": "编写 docs/publishing.md，说明发布四步骤（lint → 更新版本 → publish → checklist），并列出发布前 checklist 清单。",
+      "output": "docs/publishing.md",
+      "status": "done",
+      "dependsOn": ["P3-1", "P2-1"]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+# 获客工作流 - OpenProse v0
+# Trigger: /prose run lead-gen.prose
+
+input product: "玻璃非球面透镜"
+input industries: ["安防", "车载", "工业视觉", "激光雷达"]
+
+# ── 1. 并行搜索多个渠道 ─────────────────────────────────────
+parallel:
+  安防 = session "搜索{industries[0]}镜头厂、产品含玻璃非球面透镜的生产型企业"
+  车载 = session "搜索{industries[1]}镜头厂、产品含玻璃非球面透镜的生产型企业"
+  工业 = session "搜索{industries[2]}镜头厂、机器视觉企业"
+  激光雷达 = session "搜索{industries[3]}企业、激光雷达制造商"
+
+# ── 2. 合并去重 ─────────────────────────────────────────────
+agent merge:
+  model: sonnet
+  prompt: "合并以下搜索结果，去重，输出结构化线索列表"
+
+# ── 3. 分类分级 ────────────────────────────────────────────
+session: classify
+  prompt: "对线索进行A/B/C分级：A级=有官网+有量产+近6月招聘光学/镜头；B级=信息较全+有光学业务；C级=信息不全或疑似贸易"
+
+# ── 4. 添加微信（按优先级） ────────────────────────────────
+for item in classify.aLeads:
+  session "给A级客户发加微信请求"
+
+for item in classify.bLeads:
+  session "给B级客户发加微信请求"
+
+# ── 5. 安排跟进SOP ─────────────────────────────────────────
+session: schedule-followup
+  prompt: "为添加成功的客户安排跟进"
+
+# ── 6. 报表（21点定时触发时） ───────────────────────────────
+session: report
+  prompt: "生成今日获客报表"

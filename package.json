@@ -1,0 +1,17 @@
+{
+  "name": "openclaw-skill-kit",
+  "version": "0.1.0",
+  "description": "Developer framework for building, testing, and publishing OpenClaw skills",
+  "main": "src/index.js",
+  "bin": {
+    "skill-kit": "src/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["openclaw", "skill", "cli", "developer-tools"],
+  "license": "MIT",
+  "scripts": {
+    "test": "node tests/run-tests.js"
+  }
+}

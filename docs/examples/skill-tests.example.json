@@ -1,0 +1,37 @@
+{
+  "tests": [
+    {
+      "name": "dry-run 参数验证",
+      "script": "scripts/run.sh",
+      "args": ["Hello, world!"],
+      "env": { "ECHO_API_KEY": "test-key" },
+      "dryRun": true,
+      "expect": ["TASK_SUBMITTED"],
+      "exitCode": 0
+    },
+    {
+      "name": "缺少文本参数",
+      "script": "scripts/run.sh",
+      "args": [],
+      "env": { "ECHO_API_KEY": "test-key" },
+      "exitCode": 1
+    },
+    {
+      "name": "缺少 API key",
+      "script": "scripts/run.sh",
+      "args": ["test text"],
+      "exitCode": 1
+    },
+    {
+      "name": "正常流程验证",
+      "script": "scripts/run.sh",
+      "args": ["test prompt", "5"],
+      "env": { "ECHO_API_KEY": "test-key" },
+      "dryRun": true,
+      "expect": ["TASK_SUBMITTED"],
+      "notExpect": ["VIDEO_URL"],
+      "exitCode": 0,
+      "timeout": 5000
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+# 条件跟进工作流 - OpenProse v0
+# 根据客户分级和状态，走不同跟进路径
+
+input leads: []
+
+# ── A级高意向客户 ──────────────────────────────────────────
+for item in leads:
+  if item.class == "A" && item.status == "new":
+    session immediate-contact:
+      prompt: "立即给 {item.company} 发产品规格书和产能表"
+
+    session ask-sample:
+      prompt: "24小时后给 {item.company} 发消息询问是否需要样品"
+
+    session call-followup:
+      prompt: "3天后电话跟进 {item.company}"
+
+  if item.class == "A" && item.status == "interested":
+    session send-proposal:
+      prompt: "给 {item.company} 发定制方案和报价单"
+
+    session schedule-demo:
+      prompt: "为 {item.company} 安排线上演示"
+
+# ── B级中意向客户 ──────────────────────────────────────────
+for item in leads:
+  if item.class == "B" && item.status == "new":
+    session day1-catalog:
+      prompt: "给 {item.company} 发产品手册"
+
+    session day3-case:
+      prompt: "3天后给 {item.company} 发成功案例"
+
+  if item.class == "B" && item.status == "contacted":
+    session followup-b:
+      prompt: "跟进 {item.company}，询问需求进展"
+
+# ── C级低意向客户 ──────────────────────────────────────────
+for item in leads:
+  if item.class == "C":
+    session monthly-nurture:
+      prompt: "将 {item.company} 加入月度培育序列"

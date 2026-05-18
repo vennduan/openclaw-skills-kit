@@ -1,0 +1,18 @@
+# Test OpenProse v0 syntax
+
+input product: "玻璃非球面透镜"
+input industries: ["安防", "车载", "工业视觉", "激光雷达"]
+
+parallel:
+  安防 = session "搜索{industries[0]}镜头厂"
+  车载 = session "搜索{industries[1]}镜头厂"
+
+agent merge:
+  model: sonnet
+  prompt: "合并结果"
+
+session: classify
+  prompt: "分类分级"
+
+if classify.aCount > 0:
+  session "添加A级"
